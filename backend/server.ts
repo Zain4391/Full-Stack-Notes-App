@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import authRoutes from './routes/auth.routes';
 
 dotenv.config();
 
@@ -36,6 +37,8 @@ app.use(morgan('combined'));
 app.use(express.json());
 app.use(express.urlencoded());
 
+// Routes
+app.use('/api/auth', authRoutes);
 
 // Common endpoints
 app.get('/health', (req: Request, res: Response) => {

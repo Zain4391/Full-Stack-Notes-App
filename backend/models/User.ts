@@ -88,6 +88,13 @@ UserSchema.pre('save', async function(next) {
   }
 });
 
-
+// Method to compare passwords
+UserSchema.methods.comparePassword = async function(candidatePassword: string): Promise<boolean> {
+  try {
+    return await bcrypt.compare(candidatePassword, this.password);
+  } catch (error) {
+    return false;
+  }
+};
 
 export default mongoose.model<IUser>('User', UserSchema);
