@@ -129,7 +129,8 @@ export class AuthController {
    
     async getUserProfile(req: Request, res: Response): Promise<void> {
         try {
-            const userId = req.params.userId;
+            
+            const userId = req.user?.userId;
 
             if (!userId) {
                 res.status(400).json({
