@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { AuthController } from '@/controllers/auth.controller';
-import { authenticateToken } from '@/middleware/auth.middleware';
-import { authorizeUser } from '@/middleware/authorization.middleware';
+import { AuthController } from '../controllers/auth.controller';
+import { authenticateToken } from '../middleware/auth.middleware';
+import { authorizeUser } from '../middleware/authorization.middleware';
 
 const authRouter = Router();
 const authController = new AuthController();

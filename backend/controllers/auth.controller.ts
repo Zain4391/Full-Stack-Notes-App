@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { AuthService } from '@/services/auth.service';
-import { LoginDTO, RegisterDto } from '@/DTOs/auth.dtos';
+import { AuthService } from '../services/auth.service';
+import { LoginDTO, RegisterDto } from '../DTOs/auth.dtos';
 
 export class AuthController {
     private authService: AuthService;

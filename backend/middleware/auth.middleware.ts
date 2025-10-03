@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { JWTUtil } from '@/utils/jwt.util';
+import { JWTUtil } from '../utils/jwt.util';
 
 // Extend Request interface to include user data
 declare global {

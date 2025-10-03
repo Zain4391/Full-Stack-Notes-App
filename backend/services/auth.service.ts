@@ -1,7 +1,7 @@
-import { LoginDTO, RegisterDto } from "@/DTOs/auth.dtos";
-import { User } from "@/models";
-import { AuthResponse } from "@/Responses/auth.response";
-import { JWTUtil } from "@/utils/jwt.util";
+import { LoginDTO, RegisterDto } from "../DTOs/auth.dtos";
+import { User } from "../models";
+import { AuthResponse } from "../Responses/auth.response";
+import { JWTUtil } from "../utils/jwt.util";
 
 export class AuthService {
     async register(userData: RegisterDto): Promise<AuthResponse> {
