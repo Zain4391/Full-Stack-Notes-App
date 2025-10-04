@@ -10,6 +10,8 @@ export interface IUser extends Document {
   avatar?: string;
   isEmailVerified: boolean;
   lastLogin?: Date;
+  resetToken?: string;
+  resetTokenExpiry?: Date;
   createdAt: Date;
   updatedAt: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
@@ -59,13 +61,21 @@ const UserSchema = new Schema<IUser>({
   lastLogin: {
     type: Date,
     default: null
+  },
+  resetToken: {
+    type: String,
+    default: null
+  },
+  resetTokenExpiry: {
+    type: Date,
+    default: null
   }
 }, {
   timestamps: true,
   // added security output (excludes password and __v {mongoose version})
   toJSON: {
     transform: function(doc, ret) {
-      const { password, __v, ...userObject } = ret;
+      const { password, resetToken, __v, ...userObject } = ret;
       return userObject;
     }
   }
