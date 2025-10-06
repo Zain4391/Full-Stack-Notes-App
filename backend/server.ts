@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import authRoutes from './routes/auth.routes';
+import noteRoutes from './routes/note.routes';
 
 dotenv.config();
 
@@ -39,6 +40,7 @@ app.use(express.urlencoded());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/notes', noteRoutes);
 
 // Common endpoints
 app.get('/health', (req: Request, res: Response) => {
