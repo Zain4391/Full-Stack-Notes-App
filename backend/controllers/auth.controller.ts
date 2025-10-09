@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { AuthService } from '../services/auth.service';
-import { LoginDTO, RegisterDto } from '../DTOs/auth.dtos';
+import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO } from '../DTOs/auth.dtos';
 
 export class AuthController {
     private authService: AuthService;
@@ -164,6 +164,111 @@ export class AuthController {
             res.status(500).json({
                 success: false,
                 message: error instanceof Error ? error.message : 'Failed to get user profile',
+                data: null
+            });
+        }
+    }
+
+    async forgotPassword(req: Request, res: Response): Promise<void> {
+        try {
+            const userData: ForgotPasswordDTO = req.body;
+
+            // Basic validation
+            if (!userData.email) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Email is required',
+                    data: null
+                });
+                return;
+            }
+
+            // Email format validation
+            const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+            if (!emailRegex.test(userData.email)) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Please provide a valid email address',
+                    data: null
+                });
+                return;
+            }
+
+            const result = await this.authService.forgotPassword(userData);
+
+            res.status(200).json({
+                success: true,
+                message: result.message,
+                data: null
+            });
+        } catch (error) {
+            console.error('Forgot password error:', error);
+            
+            // Handle email not found error
+            if (error instanceof Error && error.message.includes('Email not found')) {
+                res.status(404).json({
+                    success: false,
+                    message: 'Email not found',
+                    data: null
+                });
+                return;
+            }
+
+            res.status(500).json({
+                success: false,
+                message: error instanceof Error ? error.message : 'Failed to process forgot password request',
+                data: null
+            });
+        }
+    }
+
+    async resetPassword(req: Request, res: Response): Promise<void> {
+        try {
+            const userData: ResetPasswordDTO = req.body;
+
+            // Basic validation
+            if (!userData.token || !userData.newPassword) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Reset token and new password are required',
+                    data: null
+                });
+                return;
+            }
+
+            // Password length validation
+            if (userData.newPassword.length < 6) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Password must be at least 6 characters long',
+                    data: null
+                });
+                return;
+            }
+
+            const result = await this.authService.resetPassword(userData);
+
+            res.status(200).json({
+                success: true,
+                message: result.message,
+                data: null
+            });
+        } catch (error) {
+            console.error('Reset password error:', error);
+            
+            // Handle invalid or expired token error
+            if (error instanceof Error && error.message.includes('Invalid or expired reset token')) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Invalid or expired reset token',
+                    data: null
+                });
+                return;
+            }
+
+            res.status(500).json({
+                success: false,
+                message: error instanceof Error ? error.message : 'Failed to reset password',
                 data: null
             });
         }
