@@ -5,10 +5,28 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
+import pino from 'pino';
 import authRoutes from './routes/auth.routes';
 import noteRoutes from './routes/note.routes';
 
 dotenv.config();
+
+// Initialize Pino logger
+const logger = process.env.NODE_ENV !== 'production' 
+  ? pino({
+      level: process.env.LOG_LEVEL || 'info',
+      transport: {
+        target: 'pino-pretty',
+        options: {
+          colorize: true,
+          translateTime: 'SYS:standard',
+          ignore: 'pid,hostname',
+        }
+      }
+    })
+  : pino({
+      level: process.env.LOG_LEVEL || 'info',
+    });
 
 const app: Application = express();
 
@@ -57,9 +75,9 @@ const connectDB = async (): Promise<void> => {
   try {
     
     await mongoose.connect(MONGODB_URI);
-    console.log('MongoDB connected successfully');
+    logger.info('MongoDB connected successfully');
   } catch (error) {
-    console.error('MongoDB connection error:', error);
+    logger.error({ err: error }, 'MongoDB connection error');
     process.exit(1);
   }
 };
@@ -71,10 +89,10 @@ const startServer = async (): Promise<void> => {
   try {
     await connectDB();
     app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+      logger.info(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error('Failed to start server:', error);
+    logger.error({ err: error }, 'Failed to start server');
     process.exit(1);
   }
 };
@@ -83,3 +101,4 @@ const startServer = async (): Promise<void> => {
 startServer();
 
 export default app;
+export { logger };
