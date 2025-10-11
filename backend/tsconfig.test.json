@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "types": ["mocha", "chai", "node", "sinon"]
+  },
+  "include": ["test/**/*.ts", "**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}
+

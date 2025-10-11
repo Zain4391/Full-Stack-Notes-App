@@ -1,3 +1,4 @@
+/// <reference path="../types/custom.d.ts" />
 import { Request, Response } from 'express';
 import { AuthService } from '../services/auth.service';
 import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO } from '../DTOs/auth.dtos';
