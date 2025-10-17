@@ -1,3 +1,4 @@
+/// <reference path="../types/custom.d.ts" />
 import { Request, Response } from 'express';
 import mongoose from 'mongoose';
 import { NoteService } from '../services/note.service';
