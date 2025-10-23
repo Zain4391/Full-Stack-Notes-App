@@ -5,6 +5,7 @@ import { queryClient } from './lib/queryClient';
 import { LoginPage } from './pages/LoginPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { NotesPage } from './pages/NotesPage';
+import { FloatingBallsBackground } from './components/FloatingBallsBackground';
 import { useAuth } from './hooks/useAuth';
 
 // Protected Route Component
@@ -23,7 +24,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Router>
-        <div className="App">
+        <div className="App relative">
+          <FloatingBallsBackground />
           <Routes>
             <Route
               path="/login"

@@ -8,22 +8,22 @@ export const DashboardPage = () => {
   const { data: user } = useCurrentUser();
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow-sm border-b">
+    <div className="min-h-screen bg-black relative z-10">
+      <nav className="bg-black shadow-sm border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <Link to="/dashboard" className="text-xl font-semibold text-gray-900">
+              <Link to="/dashboard" className="text-xl font-semibold text-yellow-400">
                 Notes App
               </Link>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-700">
+              <span className="text-sm text-gray-300">
                 Welcome, {user?.firstName || user?.username}!
               </span>
               <button
                 onClick={logout}
-                className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                className="bg-yellow-400 text-black px-4 py-2 rounded-md hover:bg-yellow-500 transition-colors font-medium border-2 border-yellow-600"
               >
                 Logout
               </button>
@@ -39,58 +39,67 @@ export const DashboardPage = () => {
           transition={{ duration: 0.5 }}
           className="text-center"
         >
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Dashboard</h2>
-          <p className="text-gray-600 mb-8">
+          <h2 className="text-4xl font-bold text-yellow-400 mb-4 tracking-tight">Dashboard</h2>
+          <p className="text-gray-300 mb-12 text-lg">
             Welcome to your personal notes management system.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
             <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-xl shadow-xl p-6 hover:shadow-2xl transition-all backdrop-blur-sm"
+              style={{ 
+                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+              }}
             >
-              <div className="text-4xl mb-4">📝</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Notes</h3>
-              <p className="text-gray-600 mb-4">
+              <div className="text-5xl mb-4">📝</div>
+              <h3 className="text-xl font-bold text-yellow-400 mb-2">Notes</h3>
+              <p className="text-gray-300 mb-6 text-sm leading-relaxed">
                 Create, organize, and manage your notes with tags, colors, and more.
               </p>
               <Link
                 to="/notes"
-                className="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+                className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-500 text-black px-6 py-2.5 rounded-lg hover:from-yellow-500 hover:to-yellow-600 transition-all font-semibold shadow-lg hover:shadow-yellow-500/50 transform hover:scale-105"
               >
                 Go to Notes
               </Link>
             </motion.div>
 
             <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-xl shadow-xl p-6 hover:shadow-2xl transition-all backdrop-blur-sm"
+              style={{ 
+                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+              }}
             >
-              <div className="text-4xl mb-4">🏷️</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Tags</h3>
-              <p className="text-gray-600 mb-4">
+              <div className="text-5xl mb-4">🏷️</div>
+              <h3 className="text-xl font-bold text-yellow-400 mb-2">Tags</h3>
+              <p className="text-gray-300 mb-6 text-sm leading-relaxed">
                 Organize your notes with custom tags for easy filtering and searching.
               </p>
               <Link
                 to="/notes"
-                className="inline-block bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors"
+                className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-500 text-black px-6 py-2.5 rounded-lg hover:from-yellow-500 hover:to-yellow-600 transition-all font-semibold shadow-lg hover:shadow-yellow-500/50 transform hover:scale-105"
               >
                 Manage Tags
               </Link>
             </motion.div>
 
             <motion.div
-              whileHover={{ y: -5 }}
-              className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+              whileHover={{ y: -5, scale: 1.02 }}
+              className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-xl shadow-xl p-6 hover:shadow-2xl transition-all backdrop-blur-sm"
+              style={{ 
+                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
+              }}
             >
-              <div className="text-4xl mb-4">🎨</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Colors</h3>
-              <p className="text-gray-600 mb-4">
+              <div className="text-5xl mb-4">🎨</div>
+              <h3 className="text-xl font-bold text-yellow-400 mb-2">Colors</h3>
+              <p className="text-gray-300 mb-6 text-sm leading-relaxed">
                 Personalize your notes with different colors for visual organization.
               </p>
               <Link
                 to="/notes"
-                className="inline-block bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 transition-colors"
+                className="inline-block bg-gradient-to-r from-yellow-400 to-yellow-500 text-black px-6 py-2.5 rounded-lg hover:from-yellow-500 hover:to-yellow-600 transition-all font-semibold shadow-lg hover:shadow-yellow-500/50 transform hover:scale-105"
               >
                 Customize
               </Link>

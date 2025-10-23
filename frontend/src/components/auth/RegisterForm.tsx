@@ -30,20 +30,20 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
       transition={{ duration: 0.5 }}
       className="w-full max-w-md mx-auto"
     >
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">Sign Up</h2>
+      <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-xl shadow-2xl p-8 backdrop-blur-sm" style={{ boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)' }}>
+        <h2 className="text-3xl font-bold text-yellow-400 text-center mb-8">Sign Up</h2>
         
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="firstName" className="block text-sm font-medium text-gray-300 mb-1">
                 First Name
               </label>
               <input
                 {...register('firstName')}
                 type="text"
                 id="firstName"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
                 placeholder="First name"
               />
               {errors.firstName && (
@@ -52,14 +52,14 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
             </div>
 
             <div>
-              <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
+              <label htmlFor="lastName" className="block text-sm font-medium text-gray-300 mb-1">
                 Last Name
               </label>
               <input
                 {...register('lastName')}
                 type="text"
                 id="lastName"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
                 placeholder="Last name"
               />
               {errors.lastName && (
@@ -69,14 +69,14 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           </div>
 
           <div>
-            <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="username" className="block text-sm font-medium text-gray-300 mb-1">
               Username *
             </label>
             <input
               {...register('username')}
               type="text"
               id="username"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               placeholder="Choose a username"
             />
             {errors.username && (
@@ -85,14 +85,14 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
               Email *
             </label>
             <input
               {...register('email')}
               type="email"
               id="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               placeholder="Enter your email"
             />
             {errors.email && (
@@ -101,14 +101,14 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
               Password *
             </label>
             <input
               {...register('password')}
               type="password"
               id="password"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               placeholder="Create a password"
             />
             {errors.password && (
@@ -119,7 +119,7 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
           <button
             type="submit"
             disabled={registerMutation.isPending}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-black py-3 px-4 rounded-lg hover:from-yellow-500 hover:to-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold shadow-lg hover:shadow-yellow-500/50 transform hover:scale-[1.02]"
           >
             {registerMutation.isPending ? 'Creating Account...' : 'Sign Up'}
           </button>
@@ -132,11 +132,11 @@ export const RegisterForm = ({ onSwitchToLogin }: RegisterFormProps) => {
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-300">
             Already have an account?{' '}
             <button
               onClick={onSwitchToLogin}
-              className="text-blue-600 hover:text-blue-800 font-medium"
+              className="text-yellow-400 hover:text-yellow-300 font-medium"
             >
               Sign in
             </button>

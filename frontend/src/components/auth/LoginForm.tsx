@@ -31,19 +31,19 @@ export const LoginForm = ({ onSwitchToRegister, onSwitchToForgotPassword }: Logi
       transition={{ duration: 0.5 }}
       className="w-full max-w-md mx-auto"
     >
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">Sign In</h2>
+      <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 rounded-xl shadow-2xl p-8 backdrop-blur-sm" style={{ boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6)' }}>
+        <h2 className="text-3xl font-bold text-yellow-400 text-center mb-8">Sign In</h2>
         
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
               Email
             </label>
             <input
               {...register('email')}
               type="email"
               id="email"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               placeholder="Enter your email"
             />
             {errors.email && (
@@ -52,14 +52,14 @@ export const LoginForm = ({ onSwitchToRegister, onSwitchToForgotPassword }: Logi
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+            <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-1">
               Password
             </label>
             <input
               {...register('password')}
               type="password"
               id="password"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               placeholder="Enter your password"
             />
             {errors.password && (
@@ -70,7 +70,7 @@ export const LoginForm = ({ onSwitchToRegister, onSwitchToForgotPassword }: Logi
           <button
             type="button"
             onClick={onSwitchToForgotPassword}
-            className="text-sm text-blue-600 hover:text-blue-800 text-right w-full"
+            className="text-sm text-yellow-400 hover:text-yellow-300 text-right w-full"
           >
             Forgot Password?
           </button>
@@ -78,7 +78,7 @@ export const LoginForm = ({ onSwitchToRegister, onSwitchToForgotPassword }: Logi
           <button
             type="submit"
             disabled={loginMutation.isPending}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 text-black py-3 px-4 rounded-lg hover:from-yellow-500 hover:to-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all font-semibold shadow-lg hover:shadow-yellow-500/50 transform hover:scale-[1.02]"
           >
             {loginMutation.isPending ? 'Signing In...' : 'Sign In'}
           </button>
@@ -91,11 +91,11 @@ export const LoginForm = ({ onSwitchToRegister, onSwitchToForgotPassword }: Logi
         </form>
 
         <div className="mt-6 text-center">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-300">
             Don't have an account?{' '}
             <button
               onClick={onSwitchToRegister}
-              className="text-blue-600 hover:text-blue-800 font-medium"
+              className="text-yellow-400 hover:text-yellow-300 font-medium"
             >
               Sign up
             </button>

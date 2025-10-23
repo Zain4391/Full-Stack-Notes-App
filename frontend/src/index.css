@@ -17,7 +17,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #f8fafc;
+  background-color: #000000;
+  overflow-x: hidden;
 }
 
 /* Mobile-first responsive design */
@@ -108,4 +109,92 @@ textarea:focus-visible {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Floating balls animation */
+@keyframes float1 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-40px) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-20px) translateX(-10px);
+  }
+}
+
+@keyframes float2 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  33% {
+    transform: translateY(-30px) translateX(15px);
+  }
+  66% {
+    transform: translateY(-60px) translateX(-15px);
+  }
+}
+
+@keyframes float3 {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  20% {
+    transform: translateY(-25px) translateX(20px);
+  }
+  40% {
+    transform: translateY(-50px) translateX(-10px);
+  }
+  60% {
+    transform: translateY(-30px) translateX(5px);
+  }
+  80% {
+    transform: translateY(-10px) translateX(-20px);
+  }
+}
+
+.floating-ball {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 215, 0, 0.4), rgba(245, 158, 11, 0.3));
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5), 0 0 80px rgba(255, 215, 0, 0.3);
+  opacity: 0.6;
+  animation-duration: 8s;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  filter: blur(1px);
+}
+
+.floating-ball:nth-child(1) {
+  animation-name: float1;
+  animation-delay: 0s;
+}
+
+.floating-ball:nth-child(2) {
+  animation-name: float2;
+  animation-delay: 2s;
+}
+
+.floating-ball:nth-child(3) {
+  animation-name: float3;
+  animation-delay: 4s;
+}
+
+.floating-ball:nth-child(4) {
+  animation-name: float1;
+  animation-delay: 1s;
+}
+
+.floating-ball:nth-child(5) {
+  animation-name: float2;
+  animation-delay: 3s;
+}
+
+.floating-ball:nth-child(6) {
+  animation-name: float3;
+  animation-delay: 5s;
 }

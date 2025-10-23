@@ -24,7 +24,6 @@ export const NotesPage = () => {
     deleteNote,
     isCreating,
     isUpdating,
-    isDeleting,
   } = useNotes(filters);
 
   const handleCreateNote = () => {
@@ -88,26 +87,26 @@ export const NotesPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-white shadow-sm border-b">
+    <div className="min-h-screen bg-black relative z-10">
+      <nav className="bg-black shadow-sm border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-4">
-              <Link to="/dashboard" className="text-xl font-semibold text-gray-900">
+              <Link to="/dashboard" className="text-xl font-semibold text-yellow-400">
                 Notes App
               </Link>
-              <Link to="/dashboard" className="text-gray-600 hover:text-gray-900">
+              <Link to="/dashboard" className="text-gray-300 hover:text-yellow-400">
                 Dashboard
               </Link>
-              <span className="text-gray-600">Notes</span>
+              <span className="text-yellow-400">Notes</span>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-700">
+              <span className="text-sm text-gray-300">
                 Welcome, {user?.firstName || user?.username}!
               </span>
               <button
                 onClick={logout}
-                className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                className="bg-yellow-400 text-black px-4 py-2 rounded-md hover:bg-yellow-500 transition-colors font-medium border-2 border-yellow-600"
               >
                 Logout
               </button>
@@ -120,8 +119,8 @@ export const NotesPage = () => {
         <div className="mb-8">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">My Notes</h1>
-              <p className="text-gray-600 mt-1">
+              <h1 className="text-3xl font-bold text-yellow-400">My Notes</h1>
+              <p className="text-gray-300 mt-1">
                 {notes.length} {notes.length === 1 ? 'note' : 'notes'}
               </p>
             </div>
@@ -129,7 +128,7 @@ export const NotesPage = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleCreateNote}
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+              className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-black px-6 py-3 rounded-lg hover:from-yellow-500 hover:to-yellow-600 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 transition-all font-semibold shadow-lg hover:shadow-yellow-500/50"
             >
               + New Note
             </motion.button>
@@ -153,7 +152,7 @@ export const NotesPage = () => {
 
         {showNoteForm && (
           <NoteForm
-            note={selectedNote}
+            note={selectedNote || undefined}
             onSubmit={handleSubmitNote}
             onCancel={handleCloseForm}
             isLoading={isCreating || isUpdating}
