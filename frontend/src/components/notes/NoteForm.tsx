@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
 import { createNoteSchema, updateNoteSchema, type CreateNoteFormData, type UpdateNoteFormData } from '../../lib/validations';
 import type { Note } from '../../types/note';
+import { RichTextEditor } from './RichTextEditor';
 
 interface NoteFormProps {
   note?: Note;
@@ -64,11 +65,11 @@ export const NoteForm = ({ note, onSubmit, onCancel, isLoading = false }: NoteFo
   };
 
   const colorOptions = [
-    '#ffffff', '#fef3c7', '#fde68a', '#f59e0b', '#d97706',
+    '#ffffff', '#fef3c7', '#fde68a', '#fbbf24', '#f59e0b',
+    '#000000', '#1a1a1a', '#333333', '#666666', '#999999',
+    '#ffd700', '#fff9c4', '#fcd34d', '#eab308', '#d97706',
     '#fecaca', '#fca5a5', '#ef4444', '#dc2626', '#b91c1c',
     '#bfdbfe', '#93c5fd', '#3b82f6', '#2563eb', '#1d4ed8',
-    '#c7d2fe', '#a5b4fc', '#8b5cf6', '#7c3aed', '#6d28d9',
-    '#d1fae5', '#a7f3d0', '#10b981', '#059669', '#047857',
   ];
 
   return (
@@ -83,16 +84,17 @@ export const NoteForm = ({ note, onSubmit, onCancel, isLoading = false }: NoteFo
         initial={{ scale: 0.9 }}
         animate={{ scale: 1 }}
         exit={{ scale: 0.9 }}
-        className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+        className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-6 border-b">
-          <h2 className="text-xl font-semibold text-gray-900">
+        <div className="p-6 border-b bg-gradient-to-r from-yellow-50 to-yellow-100 flex-shrink-0">
+          <h2 className="text-xl font-semibold text-black">
             {isEditing ? 'Edit Note' : 'Create New Note'}
           </h2>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4 max-h-[calc(90vh-120px)] overflow-y-auto">
+        <div className="flex-1 overflow-y-auto">
+          <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
           <div>
             <label htmlFor="title" className="block text-sm font-medium text-gray-700 mb-1">
               Title *
@@ -113,12 +115,11 @@ export const NoteForm = ({ note, onSubmit, onCancel, isLoading = false }: NoteFo
             <label htmlFor="content" className="block text-sm font-medium text-gray-700 mb-1">
               Content *
             </label>
-            <textarea
-              {...register('content')}
-              id="content"
-              rows={6}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-              placeholder="Enter note content"
+            <RichTextEditor
+              content={watch('content') || ''}
+              onChange={(content) => setValue('content', content)}
+              placeholder="Start writing your note..."
+              className="h-[300px]"
             />
             {errors.content && (
               <p className="text-red-500 text-sm mt-1">{errors.content.message}</p>
@@ -208,13 +209,14 @@ export const NoteForm = ({ note, onSubmit, onCancel, isLoading = false }: NoteFo
               <span className="ml-2 text-sm text-gray-700">Archive this note</span>
             </label>
           </div>
-        </form>
+          </form>
+        </div>
 
-        <div className="p-6 border-t bg-gray-50 flex justify-end space-x-3">
+        <div className="p-6 border-t bg-gradient-to-r from-yellow-50 to-yellow-100 flex justify-end space-x-3 flex-shrink-0">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+            className="px-6 py-2 text-black bg-white border-2 border-black rounded-md hover:bg-black hover:text-white transition-colors font-medium"
           >
             Cancel
           </button>
@@ -222,7 +224,7 @@ export const NoteForm = ({ note, onSubmit, onCancel, isLoading = false }: NoteFo
             type="submit"
             onClick={handleSubmit(onSubmit)}
             disabled={isLoading}
-            className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-6 py-2 bg-yellow-400 text-black rounded-md hover:bg-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed font-medium border-2 border-yellow-600"
           >
             {isLoading ? 'Saving...' : (isEditing ? 'Update Note' : 'Create Note')}
           </button>

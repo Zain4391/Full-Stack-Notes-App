@@ -36,7 +36,7 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-black flex items-center justify-center p-4 relative z-10">
       <div className="w-full max-w-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
@@ -44,8 +44,8 @@ export const LoginPage = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-8"
         >
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Notes App</h1>
-          <p className="text-gray-600">Organize your thoughts and ideas</p>
+          <h1 className="text-4xl font-bold text-yellow-400 mb-2">Notes App</h1>
+          <p className="text-gray-300">Organize your thoughts and ideas</p>
         </motion.div>
 
         <motion.div

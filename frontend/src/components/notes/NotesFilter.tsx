@@ -20,7 +20,7 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
     { value: '#d1fae5', label: 'Green', color: '#d1fae5' },
   ];
 
-  const handleFilterChange = (key: keyof NoteFilters, value: any) => {
+  const handleFilterChange = (key: keyof NoteFilters, value: string | boolean | string[] | undefined) => {
     onFiltersChange({
       ...filters,
       [key]: value,
@@ -32,21 +32,21 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
   );
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border p-4 mb-6">
+    <div className="bg-gray-900 rounded-lg shadow-sm border border-gray-700 p-4 mb-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-medium text-gray-900">Filters</h3>
+        <h3 className="text-lg font-medium text-yellow-400">Filters</h3>
         <div className="flex items-center space-x-2">
           {hasActiveFilters && (
             <button
               onClick={onClearFilters}
-              className="text-sm text-red-600 hover:text-red-800"
+              className="text-sm text-red-400 hover:text-red-300"
             >
               Clear all
             </button>
           )}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="text-sm text-blue-600 hover:text-blue-800"
+            className="text-sm text-yellow-400 hover:text-yellow-300"
           >
             {isOpen ? 'Hide' : 'Show'} filters
           </button>
@@ -62,7 +62,7 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
         >
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Status
               </label>
               <div className="space-y-2">
@@ -71,30 +71,30 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
                     type="checkbox"
                     checked={filters.isPinned === true}
                     onChange={(e) => handleFilterChange('isPinned', e.target.checked ? true : undefined)}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-600 bg-gray-800 text-yellow-500 focus:ring-yellow-500"
                   />
-                  <span className="ml-2 text-sm text-gray-700">Pinned</span>
+                  <span className="ml-2 text-sm text-gray-300">Pinned</span>
                 </label>
                 <label className="flex items-center">
                   <input
                     type="checkbox"
                     checked={filters.isArchived === true}
                     onChange={(e) => handleFilterChange('isArchived', e.target.checked ? true : undefined)}
-                    className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-gray-600 bg-gray-800 text-yellow-500 focus:ring-yellow-500"
                   />
-                  <span className="ml-2 text-sm text-gray-700">Archived</span>
+                  <span className="ml-2 text-sm text-gray-300">Archived</span>
                 </label>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Color
               </label>
               <select
                 value={filters.color || ''}
                 onChange={(e) => handleFilterChange('color', e.target.value || undefined)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               >
                 <option value="">All colors</option>
                 {colorOptions.map((option) => (
@@ -106,7 +106,7 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Tags
               </label>
               <input
@@ -120,14 +120,14 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
                     .filter(tag => tag.length > 0);
                   handleFilterChange('tags', tags.length > 0 ? tags : undefined);
                 }}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-800 border border-gray-600 text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
               />
             </div>
 
             <div className="flex items-end">
               <button
                 onClick={onClearFilters}
-                className="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+                className="w-full px-4 py-2 bg-gray-800 text-gray-300 rounded-md hover:bg-gray-700 transition-colors border border-gray-600"
               >
                 Reset Filters
               </button>
@@ -135,25 +135,25 @@ export const NotesFilter = ({ filters, onFiltersChange, onClearFilters }: NotesF
           </div>
 
           {hasActiveFilters && (
-            <div className="pt-4 border-t">
+            <div className="pt-4 border-t border-gray-700">
               <div className="flex flex-wrap gap-2">
                 {filters.isPinned && (
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-sm rounded-full">
+                  <span className="px-2 py-1 bg-yellow-900 text-yellow-300 text-sm rounded-full">
                     Pinned
                   </span>
                 )}
                 {filters.isArchived && (
-                  <span className="px-2 py-1 bg-gray-100 text-gray-800 text-sm rounded-full">
+                  <span className="px-2 py-1 bg-gray-800 text-gray-300 text-sm rounded-full">
                     Archived
                   </span>
                 )}
                 {filters.color && (
-                  <span className="px-2 py-1 bg-purple-100 text-purple-800 text-sm rounded-full">
+                  <span className="px-2 py-1 bg-yellow-900 text-yellow-300 text-sm rounded-full">
                     Color: {colorOptions.find(c => c.value === filters.color)?.label}
                   </span>
                 )}
                 {filters.tags && filters.tags.length > 0 && (
-                  <span className="px-2 py-1 bg-green-100 text-green-800 text-sm rounded-full">
+                  <span className="px-2 py-1 bg-yellow-900 text-yellow-300 text-sm rounded-full">
                     Tags: {filters.tags.join(', ')}
                   </span>
                 )}
