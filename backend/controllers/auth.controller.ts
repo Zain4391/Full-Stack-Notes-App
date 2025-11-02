@@ -1,7 +1,7 @@
 /// <reference path="../types/custom.d.ts" />
 import { Request, Response } from 'express';
 import { AuthService } from '../services/auth.service';
-import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO } from '../DTOs/auth.dtos';
+import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO, UpdateProfileDTO, ChangePasswordDTO } from '../DTOs/auth.dtos';
 
 export class AuthController {
     private authService: AuthService;
@@ -270,6 +270,181 @@ export class AuthController {
             res.status(500).json({
                 success: false,
                 message: error instanceof Error ? error.message : 'Failed to reset password',
+                data: null
+            });
+        }
+    }
+
+    async updateProfile(req: Request, res: Response): Promise<void> {
+        try {
+            const userId = req.user?.userId;
+            const userData: UpdateProfileDTO = req.body;
+
+            if (!userId) {
+                res.status(400).json({
+                    success: false,
+                    message: 'User ID is required',
+                    data: null
+                });
+                return;
+            }
+
+            // Validate username if provided
+            if (userData.username && (userData.username.length < 3 || userData.username.length > 30)) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Username must be between 3 and 30 characters',
+                    data: null
+                });
+                return;
+            }
+
+            // Validate email if provided
+            if (userData.email) {
+                const emailRegex = /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/;
+                if (!emailRegex.test(userData.email)) {
+                    res.status(400).json({
+                        success: false,
+                        message: 'Please provide a valid email address',
+                        data: null
+                    });
+                    return;
+                }
+            }
+
+            // Validate firstName if provided
+            if (userData.firstName && userData.firstName.length > 50) {
+                res.status(400).json({
+                    success: false,
+                    message: 'First name cannot exceed 50 characters',
+                    data: null
+                });
+                return;
+            }
+
+            // Validate lastName if provided
+            if (userData.lastName && userData.lastName.length > 50) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Last name cannot exceed 50 characters',
+                    data: null
+                });
+                return;
+            }
+
+            const result = await this.authService.updateProfile(userId, userData);
+
+            res.status(200).json({
+                success: true,
+                message: 'Profile updated successfully',
+                data: result
+            });
+        } catch (error) {
+            console.error('Update profile error:', error);
+            
+            // Handle specific errors
+            if (error instanceof Error) {
+                if (error.message.includes('User not found')) {
+                    res.status(404).json({
+                        success: false,
+                        message: 'User not found',
+                        data: null
+                    });
+                    return;
+                }
+                if (error.message.includes('Username is already taken') || error.message.includes('Email is already in use')) {
+                    res.status(409).json({
+                        success: false,
+                        message: error.message,
+                        data: null
+                    });
+                    return;
+                }
+            }
+
+            res.status(500).json({
+                success: false,
+                message: error instanceof Error ? error.message : 'Failed to update profile',
+                data: null
+            });
+        }
+    }
+
+    async changePassword(req: Request, res: Response): Promise<void> {
+        try {
+            const userId = req.user?.userId;
+            const passwordData: ChangePasswordDTO = req.body;
+
+            if (!userId) {
+                res.status(400).json({
+                    success: false,
+                    message: 'User ID is required',
+                    data: null
+                });
+                return;
+            }
+
+            // Basic validation
+            if (!passwordData.currentPassword || !passwordData.newPassword) {
+                res.status(400).json({
+                    success: false,
+                    message: 'Current password and new password are required',
+                    data: null
+                });
+                return;
+            }
+
+            // Password length validation
+            if (passwordData.newPassword.length < 6) {
+                res.status(400).json({
+                    success: false,
+                    message: 'New password must be at least 6 characters long',
+                    data: null
+                });
+                return;
+            }
+
+            const result = await this.authService.changePassword(userId, passwordData);
+
+            res.status(200).json({
+                success: true,
+                message: result.message,
+                data: null
+            });
+        } catch (error) {
+            console.error('Change password error:', error);
+            
+            // Handle specific errors
+            if (error instanceof Error) {
+                if (error.message.includes('User not found')) {
+                    res.status(404).json({
+                        success: false,
+                        message: 'User not found',
+                        data: null
+                    });
+                    return;
+                }
+                if (error.message.includes('Current password is incorrect')) {
+                    res.status(401).json({
+                        success: false,
+                        message: 'Current password is incorrect',
+                        data: null
+                    });
+                    return;
+                }
+                if (error.message.includes('New password must be different')) {
+                    res.status(400).json({
+                        success: false,
+                        message: 'New password must be different from current password',
+                        data: null
+                    });
+                    return;
+                }
+            }
+
+            res.status(500).json({
+                success: false,
+                message: error instanceof Error ? error.message : 'Failed to change password',
                 data: null
             });
         }

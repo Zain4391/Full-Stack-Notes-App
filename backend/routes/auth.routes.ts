@@ -12,5 +12,7 @@ authRouter.post('/login', authController.login.bind(authController));
 authRouter.post('/forgot-password', authController.forgotPassword.bind(authController));
 authRouter.post('/reset-password', authController.resetPassword.bind(authController));
 authRouter.get('/profile/:userId', authenticateToken, authorizeUser, authController.getUserProfile.bind(authController));
+authRouter.put('/profile', authenticateToken, authController.updateProfile.bind(authController));
+authRouter.post('/change-password', authenticateToken, authController.changePassword.bind(authController));
 
 export default authRouter;

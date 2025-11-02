@@ -1,4 +1,4 @@
-import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO } from "../DTOs/auth.dtos";
+import { LoginDTO, RegisterDto, ForgotPasswordDTO, ResetPasswordDTO, UpdateProfileDTO, ChangePasswordDTO } from "../DTOs/auth.dtos";
 import { User } from "../models";
 import { AuthResponse } from "../Responses/auth.response";
 import { JWTUtil } from "../utils/jwt.util";
@@ -49,7 +49,9 @@ export class AuthService {
                     email: newUser.email,
                     ...(newUser.firstName && { firstName: newUser.firstName }),
                     ...(newUser.lastName && { lastName: newUser.lastName }),
-                    isEmailVerified: newUser.isEmailVerified
+                    ...(newUser.avatar && { avatar: newUser.avatar }),
+                    isEmailVerified: newUser.isEmailVerified,
+                    ...(newUser.lastLogin && { lastLogin: newUser.lastLogin })
                 },
                 accessToken: token
             };
@@ -94,7 +96,9 @@ export class AuthService {
                     email: user.email,
                     ...(user.firstName && { firstName: user.firstName }),
                     ...(user.lastName && { lastName: user.lastName }),
-                    isEmailVerified: user.isEmailVerified
+                    ...(user.avatar && { avatar: user.avatar }),
+                    isEmailVerified: user.isEmailVerified,
+                    ...(user.lastLogin && { lastLogin: user.lastLogin })
                 },
                 accessToken: token
             };
@@ -125,7 +129,9 @@ export class AuthService {
                     email: user.email,
                     ...(user.firstName && { firstName: user.firstName }),
                     ...(user.lastName && { lastName: user.lastName }),
-                    isEmailVerified: user.isEmailVerified
+                    ...(user.avatar && { avatar: user.avatar }),
+                    isEmailVerified: user.isEmailVerified,
+                    ...(user.lastLogin && { lastLogin: user.lastLogin })
                 },
                 accessToken: token
             };
@@ -196,6 +202,104 @@ export class AuthService {
             };
         } catch (error) {
             throw new Error(error instanceof Error ? error.message : 'Failed to reset password');
+        }
+    }
+
+    async updateProfile(userId: string, userData: UpdateProfileDTO): Promise<AuthResponse> {
+        try {
+            const user = await User.findById(userId);
+            
+            if (!user) {
+                throw new Error('User not found');
+            }
+
+            // Check if username is being updated and if it's already taken by another user
+            if (userData.username && userData.username !== user.username) {
+                const existingUser = await User.findOne({ username: userData.username });
+                if (existingUser && (existingUser._id as any).toString() !== userId) {
+                    throw new Error('Username is already taken');
+                }
+            }
+
+            // Check if email is being updated and if it's already taken by another user
+            if (userData.email && userData.email !== user.email) {
+                const existingUser = await User.findOne({ email: userData.email });
+                if (existingUser && (existingUser._id as any).toString() !== userId) {
+                    throw new Error('Email is already in use');
+                }
+            }
+
+            // Update user fields
+            if (userData.username) user.username = userData.username;
+            if (userData.email) user.email = userData.email;
+            if (userData.firstName !== undefined) user.firstName = userData.firstName;
+            if (userData.lastName !== undefined) user.lastName = userData.lastName;
+            if (userData.avatar !== undefined) user.avatar = userData.avatar;
+
+            await user.save();
+
+            // Generate new JWT token with updated information
+            const token = JWTUtil.generateAccessToken({
+                userId: (user._id as any).toString(),
+                email: user.email,
+                username: user.username
+            });
+
+            return {
+                user: {
+                    id: (user._id as any).toString(),
+                    username: user.username,
+                    email: user.email,
+                    ...(user.firstName && { firstName: user.firstName }),
+                    ...(user.lastName && { lastName: user.lastName }),
+                    ...(user.avatar && { avatar: user.avatar }),
+                    isEmailVerified: user.isEmailVerified,
+                    ...(user.lastLogin && { lastLogin: user.lastLogin })
+                },
+                accessToken: token
+            };
+        } catch (error) {
+            throw new Error(error instanceof Error ? error.message : 'Failed to update profile');
+        }
+    }
+
+    async changePassword(userId: string, passwordData: ChangePasswordDTO): Promise<{ message: string }> {
+        try {
+            const { currentPassword, newPassword } = passwordData;
+
+            // Find user with password field
+            const user = await User.findById(userId).select('+password');
+            
+            if (!user) {
+                throw new Error('User not found');
+            }
+
+            // Verify current password
+            const isPasswordValid = await user.comparePassword(currentPassword);
+            
+            if (!isPasswordValid) {
+                throw new Error('Current password is incorrect');
+            }
+
+            // Validate new password length
+            if (newPassword.length < 6) {
+                throw new Error('New password must be at least 6 characters long');
+            }
+
+            // Check if new password is same as current
+            if (currentPassword === newPassword) {
+                throw new Error('New password must be different from current password');
+            }
+
+            // Update password
+            user.password = newPassword;
+            await user.save();
+
+            return {
+                message: 'Password changed successfully'
+            };
+        } catch (error) {
+            throw new Error(error instanceof Error ? error.message : 'Failed to change password');
         }
     }
 }

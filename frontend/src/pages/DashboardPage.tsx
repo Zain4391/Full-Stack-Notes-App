@@ -12,15 +12,26 @@ export const DashboardPage = () => {
       <nav className="bg-black shadow-sm border-b border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
+            <div className="flex items-center space-x-4">
               <Link to="/dashboard" className="text-xl font-semibold text-yellow-400">
                 Notes App
               </Link>
+              <div className="flex items-center space-x-2 text-sm">
+                <span className="text-yellow-400 font-medium">Dashboard</span>
+              </div>
             </div>
             <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-300">
-                Welcome, {user?.firstName || user?.username}!
-              </span>
+              <Link
+                to="/profile"
+                className="text-gray-300 hover:text-yellow-400 transition-colors flex items-center space-x-1"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span className="text-sm">
+                  {user?.firstName || user?.username}
+                </span>
+              </Link>
               <button
                 onClick={logout}
                 className="bg-yellow-400 text-black px-4 py-2 rounded-md hover:bg-yellow-500 transition-colors font-medium border-2 border-yellow-600"

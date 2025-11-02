@@ -5,7 +5,9 @@ export interface AuthResponse {
     email: string;
     firstName?: string;
     lastName?: string;
+    avatar?: string;
     isEmailVerified: boolean;
+    lastLogin?: Date;
   };
   accessToken: string;
 }

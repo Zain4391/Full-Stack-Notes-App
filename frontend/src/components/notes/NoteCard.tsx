@@ -56,9 +56,10 @@ export const NoteCard = ({
         </div>
       </div>
 
-      <p className="text-gray-300 text-sm mb-3 line-clamp-3">
-        {note.content}
-      </p>
+      <div 
+        className="text-gray-300 text-sm mb-3 line-clamp-3 prose prose-sm prose-invert max-w-none"
+        dangerouslySetInnerHTML={{ __html: note.content }}
+      />
 
       {note.tags && note.tags.length > 0 && (
         <div className="flex flex-wrap gap-1 mb-3">

@@ -19,3 +19,16 @@ export interface ResetPasswordDTO {
   token: string;
   newPassword: string;
 }
+
+export interface UpdateProfileDTO {
+  username?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  avatar?: string;
+}
+
+export interface ChangePasswordDTO {
+  currentPassword: string;
+  newPassword: string;
+}
